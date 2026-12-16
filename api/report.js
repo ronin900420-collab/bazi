@@ -1,46 +1,20 @@
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') return res.status(200).end();
+  res.setHeader('Cache-Control', 'no-store');
+  const id = String((req.query && req.query.id) || '');
+  if (!/^[A-Za-z0-9]{10}$/.test(id)) return res.status(200).json({ error: 'not_found' });
 
-  const { id } = req.query;
-  if (!id) return res.status(400).json({ error: 'Missing id' });
+  const r = await fetch(process.env.KV_REST_API_URL, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + process.env.KV_REST_API_TOKEN },
+    body: JSON.stringify(['GET', 'bazi:v2:' + id]),
+  });
+  const data = await r.json();
+  if (!r.ok) return res.status(502).json({ error: 'load_failed' });
+  if (!data.result) return res.status(200).json({ error: 'not_found' });
 
-  const kvUrl = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  if (!kvUrl || !token) return res.status(500).json({ error: 'KV not configured' });
-
-  try {
-    const key = 'report:' + id;
-    const kvRes = await fetch(`${kvUrl}/get/${encodeURIComponent(key)}`, {
-      method: 'GET',
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    const kvData = await kvRes.json();
-    console.log('KV get response status:', kvRes.status, 'result type:', typeof kvData.result);
-
-    if (!kvRes.ok) throw new Error('KV get failed: ' + kvRes.status);
-    if (kvData.result === null || kvData.result === undefined) {
-      return res.status(404).json({ error: 'not_found' });
-    }
-
-    const data = typeof kvData.result === 'string'
-      ? JSON.parse(kvData.result)
-      : kvData.result;
-
-    if (data.expireAt && data.expireAt > 0 && Date.now() > data.expireAt) {
-      await fetch(`${kvUrl}/del/${encodeURIComponent(key)}`, {
-        method: 'GET',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      return res.status(410).json({ error: 'expired', expireDays: data.expireDays });
-    }
-
-    return res.status(200).json(data);
-  } catch (error) {
-    console.error('report error:', error.message);
-    return res.status(500).json({ error: error.message });
+  const record = JSON.parse(data.result);
+  if (record.expireAt && Date.now() > record.expireAt) {
+    return res.status(200).json({ error: 'expired', expireDays: record.expireDays });
   }
+  return res.status(200).json(record);
 }

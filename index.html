@@ -109,7 +109,7 @@ body{font-family:'Georgia','Times New Roman',serif;background:var(--paper);color
 .acc-arrow.open{transform:rotate(180deg);}
 .acc-body{display:none;}
 .acc-body.open{display:block;}
-.acc-text{font-size:13px;color:var(--ink2);line-height:1.85;padding:0 13px 13px 25px;}
+.acc-text{white-space:pre-line;font-size:13px;color:var(--ink2);line-height:1.85;padding:0 13px 13px 25px;}
 
 /* 十神表 */
 .shishen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 13px 13px 13px;}
@@ -178,43 +178,11 @@ body{font-family:'Georgia','Times New Roman',serif;background:var(--paper);color
 
 <!-- STEP 0: 密碼 -->
 <div id="pwd-section" class="card-box" style="max-width:380px;margin:0 auto;">
-  <p class="card-title" id="pwd-title" style="text-align:center;letter-spacing:.2em;">請輸入使用密碼</p>
-  <div style="display:flex;gap:12px;justify-content:center;margin:1.5rem 0 .5rem;">
-    <input type="password" id="pwd1" maxlength="1" style="width:52px;height:56px;text-align:center;font-size:22px;font-weight:500;border:1.5px solid var(--paper3);border-radius:var(--r);background:var(--paper);color:var(--ink);font-family:inherit;outline:none;" oninput="pwdNext(this,'pwd2')" onkeydown="pwdKey(event,this,null,'pwd2')">
-    <input type="password" id="pwd2" maxlength="1" style="width:52px;height:56px;text-align:center;font-size:22px;font-weight:500;border:1.5px solid var(--paper3);border-radius:var(--r);background:var(--paper);color:var(--ink);font-family:inherit;outline:none;" oninput="pwdNext(this,'pwd3')" onkeydown="pwdKey(event,this,'pwd1','pwd3')">
-    <input type="password" id="pwd3" maxlength="1" style="width:52px;height:56px;text-align:center;font-size:22px;font-weight:500;border:1.5px solid var(--paper3);border-radius:var(--r);background:var(--paper);color:var(--ink);font-family:inherit;outline:none;" oninput="pwdNext(this,'pwd4')" onkeydown="pwdKey(event,this,'pwd2','pwd4')">
-    <input type="password" id="pwd4" maxlength="1" style="width:52px;height:56px;text-align:center;font-size:22px;font-weight:500;border:1.5px solid var(--paper3);border-radius:var(--r);background:var(--paper);color:var(--ink);font-family:inherit;outline:none;" oninput="pwdSubmit()" onkeydown="pwdKey(event,this,'pwd3',null)">
-  </div>
-  <p id="pwd-error" style="text-align:center;font-size:12px;color:#b83232;margin-top:.25rem;min-height:18px;letter-spacing:.06em;"></p>
-  <p style="text-align:center;font-size:11px;color:var(--ink3);margin-top:.75rem;letter-spacing:.06em;">此服務為限定使用，請洽詢命理師取得密碼</p>
-  <div style="margin-top:1.25rem;padding-top:1rem;border-top:.5px solid var(--paper3);">
-    <p style="font-size:11px;color:var(--ink3);text-align:center;margin-bottom:.6rem;letter-spacing:.06em;" id="admin-hint">長按下方按鈕 3 秒進入管理設定</p>
-    <button id="admin-btn" style="width:100%;padding:8px;background:transparent;border:.5px solid var(--paper3);border-radius:var(--r);font-family:inherit;font-size:11px;color:var(--ink3);cursor:pointer;letter-spacing:.06em;" onmousedown="adminHold()" onmouseup="adminRelease()" ontouchstart="adminHold()" ontouchend="adminRelease()">管理員設定</button>
-  </div>
-</div>
-
-<!-- STEP 0b: 管理員設定密碼 -->
-<div id="admin-section-pwd" class="card-box" style="max-width:380px;margin:0 auto;display:none;">
-  <p class="card-title" style="text-align:center;letter-spacing:.2em;">管理員設定</p>
-  <div style="margin-bottom:1rem;">
-    <label style="font-size:11px;color:var(--ink3);display:block;margin-bottom:5px;letter-spacing:.06em;">目前密碼（留空表示尚未設定）</label>
-    <input type="text" id="cur-pwd-display" readonly style="width:100%;padding:8px 10px;border:.5px solid var(--paper3);border-radius:var(--r);background:var(--paper2);color:var(--ink2);font-family:monospace;font-size:16px;letter-spacing:.3em;">
-  </div>
-  <div style="margin-bottom:1rem;">
-    <label style="font-size:11px;color:var(--ink3);display:block;margin-bottom:5px;letter-spacing:.06em;">設定新的 4 位數密碼</label>
-    <div style="display:flex;gap:10px;justify-content:center;">
-      <input type="text" inputmode="numeric" id="new-pwd1" maxlength="1" style="width:52px;height:52px;text-align:center;font-size:22px;font-weight:500;border:1.5px solid var(--paper3);border-radius:var(--r);background:var(--paper);color:var(--ink);font-family:inherit;outline:none;" oninput="newPwdNext(this,'new-pwd2')" onkeydown="newPwdKey(event,this,null,'new-pwd2')">
-      <input type="text" inputmode="numeric" id="new-pwd2" maxlength="1" style="width:52px;height:52px;text-align:center;font-size:22px;font-weight:500;border:1.5px solid var(--paper3);border-radius:var(--r);background:var(--paper);color:var(--ink);font-family:inherit;outline:none;" oninput="newPwdNext(this,'new-pwd3')" onkeydown="newPwdKey(event,this,'new-pwd1','new-pwd3')">
-      <input type="text" inputmode="numeric" id="new-pwd3" maxlength="1" style="width:52px;height:52px;text-align:center;font-size:22px;font-weight:500;border:1.5px solid var(--paper3);border-radius:var(--r);background:var(--paper);color:var(--ink);font-family:inherit;outline:none;" oninput="newPwdNext(this,'new-pwd4')" onkeydown="newPwdKey(event,this,'new-pwd2','new-pwd4')">
-      <input type="text" inputmode="numeric" id="new-pwd4" maxlength="1" style="width:52px;height:52px;text-align:center;font-size:22px;font-weight:500;border:1.5px solid var(--paper3);border-radius:var(--r);background:var(--paper);color:var(--ink);font-family:inherit;outline:none;" onkeydown="newPwdKey(event,this,'new-pwd3',null)">
-    </div>
-  </div>
-  <p id="admin-msg" style="text-align:center;font-size:12px;color:#3B6D11;min-height:18px;margin-bottom:.75rem;"></p>
-  <div style="display:flex;gap:.75rem;">
-    <button onclick="savePwd()" style="flex:1;padding:10px;background:var(--ink);color:var(--gold);border:none;border-radius:var(--r);font-family:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;">儲存密碼</button>
-    <button onclick="backToPwd()" style="padding:10px 16px;background:transparent;border:.5px solid var(--paper3);border-radius:var(--r);font-family:inherit;font-size:12px;color:var(--ink3);cursor:pointer;">返回</button>
-  </div>
-  <button onclick="clearPwd()" style="width:100%;margin-top:.6rem;padding:8px;background:transparent;border:.5px solid #e8c0c0;border-radius:var(--r);font-family:inherit;font-size:11px;color:#b83232;cursor:pointer;letter-spacing:.06em;">清除密碼（停用保護）</button>
+  <p class="card-title" style="text-align:center;letter-spacing:.2em;">請輸入使用密碼</p>
+  <div class="field"><input type="password" id="pwd" autocomplete="current-password" onkeydown="if(event.key==='Enter')pwdSubmit()"></div>
+  <button class="btn-primary" onclick="pwdSubmit()">進入</button>
+  <p id="pwd-error" style="text-align:center;font-size:12px;color:#b83232;margin-top:.5rem;min-height:18px;"></p>
+  <p style="text-align:center;font-size:11px;color:var(--ink3);">此服務為限定使用</p>
 </div>
 
 <!-- STEP 1: 輸入 -->
@@ -227,7 +195,7 @@ body{font-family:'Georgia','Times New Roman',serif;background:var(--paper);color
     </div>
     <div class="field">
       <label>出生年份（西元）</label>
-      <input type="number" id="inp-year" placeholder="例：1990" min="1900" max="2025">
+      <input type="number" id="inp-year" placeholder="例：1990" min="1900" max="2026">
     </div>
     <div class="field">
       <label>出生月份</label>
@@ -247,12 +215,13 @@ body{font-family:'Georgia','Times New Roman',serif;background:var(--paper);color
       <label>出生時辰</label>
       <select id="inp-hour">
         <option value="">請選擇</option>
-        <option value="0">子時（23–01時）</option><option value="1">丑時（01–03時）</option>
+        <option value="0">早子時（00–01時）</option><option value="1">丑時（01–03時）</option>
         <option value="2">寅時（03–05時）</option><option value="3">卯時（05–07時）</option>
         <option value="4">辰時（07–09時）</option><option value="5">巳時（09–11時）</option>
         <option value="6">午時（11–13時）</option><option value="7">未時（13–15時）</option>
         <option value="8">申時（15–17時）</option><option value="9">酉時（17–19時）</option>
         <option value="10">戌時（19–21時）</option><option value="11">亥時（21–23時）</option>
+        <option value="13">晚子時（23–24時）</option>
         <option value="12">不確定時辰</option>
       </select>
     </div>
@@ -418,7 +387,7 @@ body{font-family:'Georgia','Times New Roman',serif;background:var(--paper);color
       <div class="acc-head" onclick="accToggle('shishen-body','shishen-arrow')">
         <div class="acc-dot" style="background:#534AB7;"></div>
         <span class="acc-title" style="color:#3C3489;">十神關係對照</span>
-        <span class="acc-badge el-water" style="background:#EEEDFE;color:#3C3489;">八字核心</span>
+        <span class="acc-badge" style="background:#EEEDFE;color:#3C3489;">八字核心</span>
         <span class="acc-arrow" id="shishen-arrow">▾</span>
       </div>
       <div class="acc-body" id="shishen-body">
@@ -545,12 +514,13 @@ body{font-family:'Georgia','Times New Roman',serif;background:var(--paper);color
   </div>
   <div id="owner-controls">
     <button class="btn-reset" onclick="resetAll()">重新輸入 / 新客戶</button>
-    <p class="disclaimer" style="margin-top:1rem;">本命盤僅供參考，不代表實際命運，請以積極正面態度面對人生。</p>
   </div>
+  <p class="disclaimer" style="margin-top:1rem;">本命盤僅供參考，不代表實際命運，請以積極正面態度面對人生。</p>
 </div>
 
 </div><!-- /container -->
 
+<script src="/lunar.js"></script>
 <script>
 var TG=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
 var DZ=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
@@ -572,21 +542,23 @@ function toggleModule(k){
   else card.classList.remove('checked');
 }
 
+function readForm(){
+  var v=function(id){return document.getElementById(id).value.trim();};
+  return{n:v('inp-name'),y:parseInt(v('inp-year')),mo:parseInt(v('inp-month')),d:parseInt(v('inp-day')),
+    hi:v('inp-hour')===''?NaN:parseInt(v('inp-hour')),g:v('inp-gender')};
+}
+
 function goToAdmin(){
-  var n=document.getElementById('inp-name').value.trim();
-  var y=parseInt(document.getElementById('inp-year').value);
-  var mo=parseInt(document.getElementById('inp-month').value);
-  var d=parseInt(document.getElementById('inp-day').value);
-  var h=document.getElementById('inp-hour').value;
-  var g=document.getElementById('inp-gender').value;
-  var missing=[];
-  if(!n) missing.push('姓名');
-  if(!y||isNaN(y)) missing.push('出生年份');
-  if(!mo||isNaN(mo)) missing.push('出生月份');
-  if(!d||isNaN(d)) missing.push('出生日期');
-  if(h===''||h===null||h===undefined) missing.push('出生時辰');
-  if(!g) missing.push('性別');
-  if(missing.length>0){alert('請填寫：'+missing.join('、'));return;}
+  var f=readForm(),missing=[];
+  if(!f.n) missing.push('姓名');
+  if(!f.y) missing.push('出生年份');
+  if(!f.mo) missing.push('出生月份');
+  if(!f.d) missing.push('出生日期');
+  if(isNaN(f.hi)) missing.push('出生時辰');
+  if(!f.g) missing.push('性別');
+  if(missing.length){alert('請填寫：'+missing.join('、'));return;}
+  if(f.y<1900||f.d<1||f.d>new Date(f.y,f.mo,0).getDate()||new Date(f.y,f.mo-1,f.d)>new Date()){alert('出生日期不正確');return;}
+  if(nearSolarTerm(f.y,f.mo,f.d,f.hi)&&!confirm('這個出生時間剛好碰到節氣交接，年柱或月柱可能有兩種結果。\n請先向客人確認精確的出生時間。\n仍要繼續嗎？'))return;
   document.getElementById('form-section').style.display='none';
   document.getElementById('admin-section').style.display='block';
 }
@@ -596,22 +568,24 @@ function backToForm(){
   document.getElementById('form-section').style.display='block';
 }
 
-function getYearPillar(y){return{tg:TG[(y-4)%10],dz:DZ[(y-4)%12]};}
-function getMonthPillar(y,mo){
-  var base=((y-4)%10)*12;
-  var mDZ=['寅','卯','辰','巳','午','未','申','酉','戌','亥','子','丑'];
-  return{tg:TG[(base+mo-1)%10],dz:mDZ[mo-1]};
+/* 排盤：使用 lunar-javascript（以節氣分年月）。晚子時的日柱算當天。 */
+function eightChar(y,mo,d,h,mi){return Solar.fromYmdHms(y,mo,d,h,mi,0).getLunar().getEightChar();}
+function hourOf(hi){return hi===12?[12,0]:hi===13?[23,30]:hi===0?[0,30]:[hi*2,0];}
+function nearSolarTerm(y,mo,d,hi){
+  var w=hi===12?[0,23]:hi===13?[23,23]:hi===0?[0,0]:[hi*2-1,hi*2];
+  var a=eightChar(y,mo,d,w[0],0),b=eightChar(y,mo,d,w[1],59);
+  return a.getYear()!==b.getYear()||a.getMonth()!==b.getMonth();
 }
-function getDayPillar(y,mo,d){
-  var a=Math.floor((14-mo)/12),yy=y-a,mm=mo+12*a-2;
-  var jd=d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;
-  return{tg:TG[(jd+40)%10],dz:DZ[(jd+14)%12]};
+function buildChart(y,mo,d,hi,g){
+  var t=hourOf(hi),e=eightChar(y,mo,d,t[0],t[1]);
+  var yp={tg:e.getYearGan(),dz:e.getYearZhi()},mp={tg:e.getMonthGan(),dz:e.getMonthZhi()},dp={tg:e.getDayGan(),dz:e.getDayZhi()};
+  var hp=hi===12?{tg:'？',dz:'？'}:{tg:e.getTimeGan(),dz:e.getTimeZhi()};
+  var dayun=e.getYun(g==='男'?1:0).getDaYun().slice(1,6).map(function(x){
+    var gz=x.getGanZhi();return{tg:gz.charAt(0),dz:gz.charAt(1),startAge:x.getStartAge(),startYear:x.getStartYear()};
+  });
+  return{yp:yp,mp:mp,dp:dp,hp:hp,dayun:dayun,kong:e.getDayXunKong()};
 }
-function getHourPillar(dTG,hi){
-  if(hi===12)return{tg:'？',dz:'？'};
-  var idx=TG.indexOf(dTG);
-  return{tg:TG[(idx*2+hi)%10],dz:DZ[hi]};
-}
+
 function countEl(pillars){
   var c={'木':0,'火':0,'土':0,'金':0,'水':0};
   pillars.forEach(function(p){if(TG_EL[p.tg])c[TG_EL[p.tg]]++;if(DZ_EL[p.dz])c[DZ_EL[p.dz]]++;});
@@ -627,25 +601,11 @@ function getShishen(dayTG,targetTG){
   var dYin=TG.indexOf(dayTG)%2===1,tYin=TG.indexOf(targetTG)%2===1;
   var same=dEl===tEl;
   if(same)return dYin===tYin?'比肩':'劫財';
-  if(sheng[dEl]===tEl)return dYin===tYin?'傷官':'食神';
+  if(sheng[dEl]===tEl)return dYin===tYin?'食神':'傷官';
   if(ke[dEl]===tEl)return dYin===tYin?'偏財':'正財';
   if(sheng[tEl]===dEl)return dYin===tYin?'偏印':'正印';
   if(ke[tEl]===dEl)return dYin===tYin?'七殺':'正官';
   return'—';
-}
-
-function getDayun(yp,mp,dp,gender,birthYear){
-  var isYang=TG.indexOf(mp.tg)%2===0;
-  var forward=(gender==='男'&&isYang)||(gender==='女'&&!isYang);
-  var result=[];
-  for(var i=1;i<=5;i++){
-    var offset=forward?i:-i;
-    var mpIdx=TG.indexOf(mp.tg)+offset;
-    var dzIdx=DZ.indexOf(mp.dz)+offset;
-    while(mpIdx<0)mpIdx+=10; while(dzIdx<0)dzIdx+=12;
-    result.push({tg:TG[mpIdx%10],dz:DZ[dzIdx%12],startAge:i*10-8});
-  }
-  return result;
 }
 
 function getLiunian(currentYear){
@@ -657,109 +617,133 @@ function getLiunian(currentYear){
   return res;
 }
 
-var SHENSHA_RULES={
-  '桃花星':{desc:'主感情緣分豐厚，人緣極好，異性緣強',badge:'el-fire'},
-  '天乙貴人':{desc:'一生貴人相助，逢凶化吉，官場得力',badge:'el-water'},
-  '文昌星':{desc:'利學業考試、文書才華，聰慧善學',badge:'el-wood'},
-  '驛馬星':{desc:'主奔波遷移，利出外發展、異地求財',badge:'el-metal'},
-  '羊刃':{desc:'性格剛強果決，宜武職或競爭性行業',badge:'el-fire'},
-  '空亡':{desc:'某宮位力量削弱，該領域需格外用心',badge:'el-earth'},
-};
+/* 地支藏干本氣，地支十神用 */
+var CANG={'子':'癸','丑':'己','寅':'甲','卯':'乙','辰':'戊','巳':'丙','午':'丁','未':'己','申':'庚','酉':'辛','戌':'戊','亥':'壬'};
 
-async function callAI(prompt){
-  var res=await fetch('/api/chat',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:1000,messages:[{role:'user',content:prompt}]})
-  });
-  if(!res.ok){
-    var err=await res.text();
-    throw new Error('API error '+res.status+': '+err);
+/* 神煞：依命盤實際推算，只列出有出現的 */
+function getShensha(c){
+  var P=[['年支',c.yp.dz],['月支',c.mp.dz],['日支',c.dp.dz],['時支',c.hp.dz]],dm=c.dp.tg;
+  function find(targets,skip){return P.filter(function(p){return p[0]!==skip&&targets.indexOf(p[1])>=0;}).map(function(p){return p[0];});}
+  function trine(dz){return ['申子辰','寅午戌','巳酉丑','亥卯未'].findIndex(function(s){return s.indexOf(dz)>=0;});}
+  function bySanhe(map){
+    var out=find([map[trine(c.yp.dz)]],'年支').concat(find([map[trine(c.dp.dz)]],'日支'));
+    return out.filter(function(v,i){return out.indexOf(v)===i;});
   }
-  var d=await res.json();
-  return d.content&&d.content[0]?d.content[0].text:'';
+  var guiren={'甲':'丑未','戊':'丑未','庚':'丑未','乙':'子申','己':'子申','丙':'亥酉','丁':'亥酉','壬':'卯巳','癸':'卯巳','辛':'寅午'};
+  var wenchang={'甲':'巳','乙':'午','丙':'申','丁':'酉','戊':'申','己':'酉','庚':'亥','辛':'子','壬':'寅','癸':'卯'};
+  var yangren={'甲':'卯','丙':'午','戊':'午','庚':'酉','壬':'子'};
+  var list=[
+    {name:'天乙貴人',at:find(guiren[dm].split('')),desc:'傳統上視為易得他人相助',badge:'el-water'},
+    {name:'文昌星',at:find([wenchang[dm]]),desc:'傳統上主學習與文書',badge:'el-wood'},
+    {name:'桃花星',at:bySanhe(['酉','卯','午','子']),desc:'傳統上主人緣與感情',badge:'el-fire'},
+    {name:'驛馬星',at:bySanhe(['寅','申','亥','巳']),desc:'傳統上主變動與外出',badge:'el-metal'},
+    {name:'羊刃',at:yangren[dm]?find([yangren[dm]]):[],desc:'傳統上主性格剛強果斷',badge:'el-fire'},
+    {name:'空亡',at:find(c.kong.split(''),'日支'),desc:'傳統上視為該柱力量較弱',badge:'el-earth'}
+  ];
+  return list.filter(function(s){return s.at.length;});
 }
+
+function makeData(f){
+  var c=buildChart(f.y,f.mo,f.d,f.hi,f.g),pillars=[c.yp,c.mp,c.dp,c.hp],dm=c.dp.tg,elCount=countEl(pillars);
+  return{n:f.n,y:f.y,mo:f.mo,d:f.d,hi:f.hi,g:f.g,yp:c.yp,mp:c.mp,dp:c.dp,hp:c.hp,pillars:pillars,elCount:elCount,dm:dm,dmEl:TG_EL[dm],
+    baziStr:pillars.map(function(p){return p.tg+p.dz;}).join(' '),
+    elStr:Object.keys(elCount).map(function(k){return k+'×'+elCount[k];}).join('、'),
+    shishenData:pillars.map(function(p,i){
+      return{label:['年柱','月柱','日柱','時柱'][i],tg:p.tg,dz:p.dz,
+        tgSS:p.tg==='？'?'？':i===2?'日主':getShishen(dm,p.tg),dzSS:p.dz==='？'?'？':getShishen(dm,CANG[p.dz])};
+    }),
+    dayunData:c.dayun,shensha:getShensha(c)};
+}
+
+function hourName(hi){return hi===12?'時辰未知':hi===13?'晚子時':hi===0?'早子時':DZ[hi]+'時';}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(ch){return'&#'+ch.charCodeAt(0)+';';});}
+function extract(text,key){
+  if(!text)return '';
+  var marker='【'+key+'】',i=text.indexOf(marker);
+  if(i===-1)return '';
+  var rest=text.slice(i+marker.length),e=rest.indexOf('【');
+  return e===-1?rest.trim():rest.slice(0,e).trim();
+}
+
+var PW='';
+try{PW=sessionStorage.getItem('bazi_pw')||'';}catch(e){}
+
+async function api(path,body){
+  var res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':encodeURIComponent(PW)},body:JSON.stringify(body)});
+  var d=await res.json().catch(function(){return{};});
+  if(!res.ok){var err=new Error(d.error||('錯誤 '+res.status));err.status=res.status;throw err;}
+  return d;
+}
+async function callAI(prompt){return (await api('/api/chat',{prompt:prompt})).text;}
 
 function setLoading(txt){document.getElementById('loading-text').textContent=txt;}
 
 async function startGenerate(){
-  var n=document.getElementById('inp-name').value.trim();
-  var y=parseInt(document.getElementById('inp-year').value);
-  var mo=parseInt(document.getElementById('inp-month').value);
-  var d=parseInt(document.getElementById('inp-day').value);
-  var hi=parseInt(document.getElementById('inp-hour').value);
-  var g=document.getElementById('inp-gender').value;
-  var hourLabel=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥','未知'];
-  var mnLabel=['一','二','三','四','五','六','七','八','九','十','十一','十二'];
-
   document.getElementById('admin-section').style.display='none';
   document.getElementById('loading-section').style.display='block';
-
   try{
     setLoading('排列四柱八字……');
-    var yp=getYearPillar(y),mp=getMonthPillar(y,mo),dp=getDayPillar(y,mo,d),hp=getHourPillar(dp.tg,hi);
-    var pillars=[yp,mp,dp,hp];
-    var elCount=countEl(pillars);
-    var dm=dp.tg,dmEl=TG_EL[dm];
-    var baziStr=yp.tg+yp.dz+' '+mp.tg+mp.dz+' '+dp.tg+dp.dz+' '+hp.tg+hp.dz;
-    var elStr=Object.entries(elCount).map(function(e){return e[0]+'×'+e[1];}).join('、');
-    var shishenData=pillars.map(function(p,i){
-      var labels=['年柱','月柱','日柱','時柱'];
-      return{label:labels[i],tg:p.tg,dz:p.dz,tgSS:i===2?'日主':getShishen(dm,p.tg),dzSS:getShishen(dm,TG[DZ.indexOf(p.dz)%10]||dm)};
-    });
-    var dayunData=getDayun(yp,mp,dp,g,y);
-    var liunianData=getLiunian(2025);
+    var D=DATA=makeData(readForm());
+    D.baseYear=new Date().getFullYear();
+    D.liunianData=getLiunian(D.baseYear);
 
-    DATA={n,y,mo,d,hi,g,yp,mp,dp,hp,pillars,elCount,dm,dmEl,baziStr,elStr,shishenData,dayunData,liunianData};
+    var unknown=D.hi===12?'時辰未知，只能依年月日三柱解讀，不可推測時柱。':'';
+    var facts='以下命盤已排好，請直接採用，不要自行重新排盤，也不要增加未列出的神煞。'+unknown
+      +'不可斷言壽命、疾病、災禍，不可保證投資或感情結果。請用繁體中文純文字，不使用 markdown。\n'
+      +'性別：'+D.g+'；出生年：'+D.y+'\n四柱（年 月 日 時）：'+D.baziStr+'；日主：'+D.dm+D.dmEl+'；五行：'+D.elStr+'\n'
+      +'十神：'+D.shishenData.map(function(p){return p.label+' 干'+p.tgSS+' 支'+p.dzSS;}).join('；')+'\n'
+      +'神煞：'+(D.shensha.map(function(s){return s.name+'（'+s.at.join('、')+'）';}).join('、')||'無')+'\n\n';
+    var dayunStr=D.dayunData.map(function(x){return x.startYear+'年起（虛歲'+x.startAge+'）'+x.tg+x.dz;}).join('、');
+    var years=D.liunianData.map(function(x){return x.year+'年'+x.tg+x.dz;}).join('、');
 
-    setLoading('AI 解讀命格……');
-    var basePrompt=`你是八字命理專家。請用繁體中文為以下命盤給出深入解析，不使用markdown，純文字輸出。
-命主：${n}，${g}，${y}年${mnLabel[mo-1]}月${d}日${hourLabel[Math.min(hi,12)]}時
-四柱：${baziStr}，日主${dm}（${dmEl}），五行：${elStr}
-請輸出五段，每段前加標題：【命格綜覽】【性格特質】【事業財運】【感情姻緣】【運勢建議】，各段80-120字。`;
-    var baseRaw=await callAI(basePrompt);
+    setLoading('解讀命格……');
+    var tasks=[callAI(facts+'請輸出五段，每段前加標題：【命格綜覽】【性格特質】【事業財運】【感情姻緣】【運勢建議】，各段80-120字。').then(function(t){D.base=t;})];
+    function add(k,q){if(modState[k])tasks.push(callAI(facts+q).then(function(t){D[k+'Text']=t;}));}
+    add('shishen','請解析十神關係的整體意涵與各自力量，200字以內。');
+    add('gejv','請依月令'+D.mp.dz+'判斷命盤格局類型，說明特色與走向，150字以內。');
+    add('shensha','請說明上列神煞在此盤中的影響，200字以內。若為「無」，請說明沒有明顯神煞並不代表好壞。');
+    add('dayun','請解讀這五個大運，每個約30字：'+dayunStr);
+    add('liunian','請解讀流年 '+years+'，每年說明財運、感情、事業，各約60字。格式：'+D.liunianData.map(function(x){return'【'+x.year+'年】…';}).join(''));
+    add('love','請深度解析感情：夫妻宮、感情星、擇偶方向，約250字。');
+    add('career','請深度解析事業財運：財星結構、適合方向、風險與建議，約250字。');
 
-    function extract(text,key){
-    if(!text)return '';
-    var marker='【'+key+'】';
-    var idx=text.indexOf(marker);
-    if(idx===-1)return '';
-    var rest=text.slice(idx+marker.length);
-    var end=rest.search(/【/);
-    return end===-1?rest.trim():rest.slice(0,end).trim();
-  }
-
-    var tasks=[];
-    if(modState.shishen) tasks.push(callAI(`針對以下八字命盤，以日主${dm}（${dmEl}）為基準，詳細解析十神關係的整體意涵，說明比劫、食傷、財星、官殺、印星各自在此盤中的力量與影響，200字以內，繁體中文純文字：${baziStr}`).then(function(t){DATA.shishenText=t;}));
-    if(modState.gejv) tasks.push(callAI(`針對此八字 ${baziStr}，月令為${mp.dz}（${DZ_EL[mp.dz]}），日主${dm}，請判斷命盤格局類型（正官格/財格/印格/食神格/七殺格/特殊格等），說明格局特色與人生走向，150字以內，繁體中文純文字。`).then(function(t){DATA.gejvText=t;}));
-    if(modState.shensha) tasks.push(callAI(`針對此八字 ${baziStr}（${y}年生，${g}），請列出命中最重要的2-4個神煞（如桃花星、天乙貴人、文昌星、驛馬星、羊刃等），說明各神煞所在柱位及實際影響，200字以內，繁體中文純文字。`).then(function(t){DATA.shenshaText=t;}));
-    if(modState.dayun) tasks.push(callAI(`針對此八字 ${baziStr}（日主${dm}，${g}），請解讀以下五個大運的整體運勢走向，每個大運約30字：${dayunData.map(function(d){return d.startAge+'歲'+d.tg+d.dz;}).join('、')}。繁體中文純文字。`).then(function(t){DATA.dayunText=t;}));
-    if(modState.liunian) tasks.push(callAI(`針對此八字 ${baziStr}（日主${dm}），請解讀2025、2026、2027三個流年，每年分別說明財運、感情、事業三方面重點，每年約60字，繁體中文純文字，格式：【2025年】…【2026年】…【2027年】…`).then(function(t){DATA.liunianText=t;}));
-    if(modState.love) tasks.push(callAI(`針對此八字 ${baziStr}（日主${dm}，${dmEl}，${g}），請深度解析感情姻緣：夫妻宮狀況、感情星力量、桃花特質、擇偶方向、適婚流年，約250字，繁體中文純文字。`).then(function(t){DATA.loveText=t;}));
-    if(modState.career) tasks.push(callAI(`針對此八字 ${baziStr}（日主${dm}，${dmEl}，${g}），請深度解析事業財運：財星結構與強弱、適合行業方向、財富積累模式、事業高峰期、潛在風險與建議，約250字，繁體中文純文字。`).then(function(t){DATA.careerText=t;}));
-
-    setLoading('解析延伸模組……');
     await Promise.all(tasks);
-
-    setLoading('繪製報告……');
-    await renderResult(baseRaw,extract);
+    renderResult();
+    await saveReport();
   }catch(e){
     console.error(e);
     document.getElementById('loading-section').style.display='none';
+    document.getElementById('result-section').style.display='none';
+    if(e.status===401){logout('密碼已失效，請重新輸入');return;}
     document.getElementById('admin-section').style.display='block';
-    alert('發生錯誤，請稍後再試。');
+    alert('發生錯誤：'+e.message);
   }
 }
 
-async function renderResult(baseRaw,extract){
+async function saveReport(){
+  var D=DATA,box=document.getElementById('share-url');
+  var expireDays=parseInt(document.querySelector('input[name="expire"]:checked').value);
+  var r={base:D.base};
+  MODULES.forEach(function(k){r[k]=D[k+'Text']||'';});
+  box.textContent='連結產生中……';
+  try{
+    var saved=await api('/api/save',{expireDays:expireDays,payload:{n:D.n,y:D.y,mo:D.mo,d:D.d,hi:D.hi,g:D.g,baseYear:D.baseYear,mods:modState,r:r}});
+    box.textContent=window.location.origin+'/r/'+saved.id;
+    document.getElementById('expire-hint').textContent=expireDays>0?'此連結 '+expireDays+' 天後失效':'此連結永久有效';
+  }catch(e){
+    console.error(e);
+    box.textContent='（連結產生失敗：'+e.message+'）';
+  }
+}
+
+function renderResult(){
   var D=DATA;
   document.getElementById('loading-section').style.display='none';
   document.getElementById('result-section').style.display='block';
 
   document.getElementById('res-name').textContent=D.n;
   document.getElementById('res-bazi').textContent=D.yp.tg+D.yp.dz+'　'+D.mp.tg+D.mp.dz+'　'+D.dp.tg+D.dp.dz+'　'+D.hp.tg+D.hp.dz;
-  var hourLabel=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥','未知'];
-  document.getElementById('res-meta').textContent=D.y+'年'+D.mo+'月'+D.d+'日 '+hourLabel[Math.min(D.hi,12)]+'時 · '+D.g+' · 日主 '+D.dm+'（'+D.dmEl+'）';
+  document.getElementById('res-meta').textContent=D.y+'年'+D.mo+'月'+D.d+'日 '+hourName(D.hi)+' · '+D.g+' · 日主 '+D.dm+'（'+D.dmEl+'）';
 
   var pg=document.getElementById('pillar-grid');
   var labels=['年柱','月柱','日柱','時柱'];
@@ -775,15 +759,15 @@ async function renderResult(baseRaw,extract){
 
   var basicAcc=document.getElementById('basic-acc');
   var sections=[
-    {key:'命格綜覽',dot:'#c8922a',title:'命格綜覽',badge:'el-water',badgeTxt:D.dm+'水日主',id:'ov'},
+    {key:'命格綜覽',dot:'#c8922a',title:'命格綜覽',badge:'el-water',badgeTxt:D.dm+D.dmEl+'日主',id:'ov'},
     {key:'性格特質',dot:'#885040',title:'性格特質',badge:'el-metal',badgeTxt:'個性分析',id:'pe'},
     {key:'事業財運',dot:'#185FA5',title:'事業財運',badge:'el-fire',badgeTxt:'財星解析',id:'ca'},
-    {key:'感情姻緣',dot:'#72243E',title:'感情姻緣',badge:'el-fire',badgeTxt:'桃花入命',id:'lo'},
-    {key:'運勢建議',dot:'#27500A',title:'運勢建議',badge:'el-wood',badgeTxt:'補木補土',id:'ad'},
+    {key:'感情姻緣',dot:'#72243E',title:'感情姻緣',badge:'el-fire',badgeTxt:'感情分析',id:'lo'},
+    {key:'運勢建議',dot:'#27500A',title:'運勢建議',badge:'el-wood',badgeTxt:'行動建議',id:'ad'},
   ];
   var basicHtml='';
   sections.forEach(function(s){
-    var txt=extract(baseRaw,s.key);
+    var txt=extract(D.base,s.key)||(s.id==='ov'?D.base:'');
     var bid='b'+s.id;
     var aid='a'+s.id;
     basicHtml+='<div class="acc-item">';
@@ -793,7 +777,7 @@ async function renderResult(baseRaw,extract){
     basicHtml+='<span class="acc-badge '+s.badge+'">'+s.badgeTxt+'</span>';
     basicHtml+='<span id="'+aid+'" style="font-size:13px;color:#9c8a6e;line-height:1;display:inline-block;transition:transform .2s;">▾</span>';
     basicHtml+='</div>';
-    basicHtml+='<div id="'+bid+'" style="display:none;"><p class="acc-text">'+txt+'</p></div>';
+    basicHtml+='<div id="'+bid+'" style="display:none;"><p class="acc-text">'+esc(txt)+'</p></div>';
     basicHtml+='</div>';
   });
   basicAcc.innerHTML=basicHtml;
@@ -833,11 +817,9 @@ async function renderResult(baseRaw,extract){
 
   if(modState.shensha){
     document.getElementById('sec-shensha').style.display='block';
-    var ssNames=Object.keys(SHENSHA_RULES).slice(0,4);
-    document.getElementById('shensha-grid').innerHTML=ssNames.map(function(name){
-      var r=SHENSHA_RULES[name];
-      return'<div class="shensa-item"><span class="shensa-name '+r.badge+'">'+name+'</span><span class="shensa-desc">'+r.desc+'</span></div>';
-    }).join('');
+    document.getElementById('shensha-grid').innerHTML=D.shensha.length?D.shensha.map(function(s){
+      return'<div class="shensa-item"><span class="shensa-name '+s.badge+'">'+s.name+'</span><span class="shensa-desc">'+s.at.join('、')+'：'+s.desc+'</span></div>';
+    }).join(''):'<p class="shensa-desc">此命盤未見上列主要神煞</p>';
     document.getElementById('shensha-text').textContent=D.shenshaText||'';
   }
 
@@ -845,7 +827,7 @@ async function renderResult(baseRaw,extract){
     document.getElementById('sec-dayun').style.display='block';
     document.getElementById('dayun-row').innerHTML=D.dayunData.map(function(dy){
       var tgEl=TG_EL[dy.tg]||'',dzEl=DZ_EL[dy.dz]||'';
-      return'<div class="dy-card"><div class="dy-age">'+dy.startAge+'歲起</div>'
+      return'<div class="dy-card"><div class="dy-age">'+dy.startYear+'年<br>虛歲'+dy.startAge+'</div>'
         +'<div class="dy-tg '+(EL_CLS[tgEl]||'')+'">'+dy.tg+'</div>'
         +'<div class="dy-dz '+(EL_CLS[dzEl]||'')+'">'+dy.dz+'</div>'
         +'<div class="dy-el '+(EL_CLS[tgEl]||'')+'">'+tgEl+'</div></div>';
@@ -862,12 +844,11 @@ async function renderResult(baseRaw,extract){
         +'<div class="ly-desc">'+tgEl+'年</div></div>';
     }).join('');
     var lnRaw=D.liunianText||'';
-    function exLY(text,yr){var m=text.match(new RegExp('【'+yr+'年】\\s*([\\s\\S]*?)(?=【|$)'));return m?m[1].trim():'';}
     var lnHtml=D.liunianData.map(function(ly){
-      var t=exLY(lnRaw,ly.year);
-      return t?'<strong style="color:var(--gold2);">'+ly.year+'年</strong><br>'+t:'';
+      var t=extract(lnRaw,ly.year+'年');
+      return t?'<strong style="color:var(--gold2);">'+ly.year+'年</strong><br>'+esc(t):'';
     }).filter(Boolean).join('<br><br>');
-    document.getElementById('liunian-text').innerHTML=lnHtml||lnRaw;
+    document.getElementById('liunian-text').innerHTML=lnHtml||esc(lnRaw);
   }
 
   if(modState.love){
@@ -879,31 +860,6 @@ async function renderResult(baseRaw,extract){
     document.getElementById('career-text').textContent=D.careerText||'';
   }
 
-  var expireDays=parseInt(document.querySelector('input[name="expire"]:checked').value);
-  var expireAt=expireDays>0?(Date.now()+expireDays*86400000):0;
-  var results={
-    base:baseRaw,
-    shishen:D.shishenText||'',gejv:D.gejvText||'',shensha:D.shenshaText||'',
-    dayun:D.dayunText||'',liunian:D.liunianText||'',love:D.loveText||'',career:D.careerText||''
-  };
-  var payload={n:D.n,y:D.y,mo:D.mo,d:D.d,hi:D.hi,g:D.g,mods:modState,expireAt:expireAt,expireDays:expireDays,r:results};
-  try{
-    var saveRes=await fetch('/api/save',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({payload:payload,expireDays:expireDays})
-    });
-    var saveData=await saveRes.json();
-    if(saveData.id){
-      var url=window.location.origin+'/r/'+saveData.id;
-      document.getElementById('share-url').textContent=url;
-      document.getElementById('expire-hint').textContent=expireDays>0?'此連結 '+expireDays+' 天後失效':'此連結永久有效';
-      window.history.replaceState(null,'','/r/'+saveData.id);
-    }
-  }catch(saveErr){
-    console.error('save error',saveErr);
-    document.getElementById('share-url').textContent='（連結產生失敗，請重試）';
-  }
 }
 
 function buildPenta(elCount){
@@ -971,6 +927,8 @@ function copyLink(){
 function resetAll(){
   document.getElementById('result-section').style.display='none';
   document.getElementById('form-section').style.display='block';
+  ['inp-name','inp-year','inp-month','inp-day','inp-hour','inp-gender'].forEach(function(id){document.getElementById(id).value='';});
+  DATA={};
   MODULES.forEach(function(k){modState[k]=false;document.getElementById('mod-'+k).classList.remove('checked');});
   document.getElementById('sec-shishen').style.display='none';
   document.getElementById('sec-gejv').style.display='none';
@@ -982,155 +940,65 @@ function resetAll(){
   window.history.replaceState(null,'',window.location.pathname);
 }
 
-function loadReportById(id){
+function message(icon,title,text){
+  var c=document.querySelector('.container');
+  c.innerHTML='<div style="text-align:center;padding:4rem 1.5rem;max-width:420px;margin:0 auto;"><div style="font-size:36px;margin-bottom:1rem;">'+icon
+    +'</div><h2 style="font-size:20px;font-weight:500;margin-bottom:.75rem;letter-spacing:.1em;">'+title+'</h2><p style="font-size:14px;color:var(--ink3);line-height:1.7;">'+text+'</p></div>';
+}
+
+async function loadReportById(id){
   document.getElementById('pwd-section').style.display='none';
-  document.getElementById('admin-section-pwd').style.display='none';
-  document.getElementById('form-section').style.display='none';
   document.getElementById('loading-section').style.display='block';
-  document.getElementById('loading-text').textContent='載入命盤報告……';
-  window._isClientView=true;
-  fetch('/api/report?id='+id)
-    .then(function(res){return res.json();})
-    .then(function(d){
-      if(d.error==='not_found'){
-        document.getElementById('loading-section').style.display='none';
-        document.querySelector('.container').innerHTML='<div style="text-align:center;padding:4rem 1.5rem;max-width:420px;margin:0 auto;"><div style="font-size:36px;margin-bottom:1rem;">🔍</div><h2 style="font-size:20px;font-weight:500;color:var(--ink);margin-bottom:.75rem;letter-spacing:.1em;">找不到報告</h2><p style="font-size:14px;color:var(--ink3);line-height:1.7;">此連結的命盤報告不存在或已被刪除。</p></div>';
-        return;
-      }
-      if(d.error==='expired'){showExpired(d.expireDays);return;}
-      if(d.mods){Object.keys(d.mods).forEach(function(k){if(d.mods[k]){modState[k]=true;var card=document.getElementById('mod-'+k);if(card)card.classList.add('checked');}});}
-      var yp=getYearPillar(d.y),mp=getMonthPillar(d.y,d.mo),dp=getDayPillar(d.y,d.mo,d.d),hp=getHourPillar(dp.tg,d.hi);
-      DATA={n:d.n,y:d.y,mo:d.mo,d:d.d,hi:d.hi,g:d.g,yp:yp,mp:mp,dp:dp,hp:hp,
-        pillars:[yp,mp,dp,hp],elCount:countEl([yp,mp,dp,hp]),dm:dp.tg,dmEl:TG_EL[dp.tg],
-        baziStr:yp.tg+yp.dz+' '+mp.tg+mp.dz+' '+dp.tg+dp.dz+' '+hp.tg+hp.dz,
-        shishenData:[yp,mp,dp,hp].map(function(p,i){var L=['年柱','月柱','日柱','時柱'];return{label:L[i],tg:p.tg,dz:p.dz,tgSS:i===2?'日主':getShishen(dp.tg,p.tg),dzSS:getShishen(dp.tg,TG[DZ.indexOf(p.dz)%10]||dp.tg)};}),
-        dayunData:getDayun(yp,mp,dp,d.g,d.y),liunianData:getLiunian(2025),
-        shishenText:d.r.shishen,gejvText:d.r.gejv,shenshaText:d.r.shensha,
-        dayunText:d.r.dayun,liunianText:d.r.liunian,loveText:d.r.love,careerText:d.r.career
-      };
-      document.getElementById('loading-section').style.display='none';
-      function ex(text,key){
-        if(!text)return '';
-        var marker='【'+key+'】';
-        var i=text.indexOf(marker);
-        if(i===-1)return '';
-        var rest=text.slice(i+marker.length);
-        var e=rest.indexOf('【');
-        return e===-1?rest.trim():rest.slice(0,e).trim();
-      }
-      renderResult(d.r.base,ex);
-      var oc=document.getElementById('owner-controls');
-      if(oc)oc.style.display='none';
-      var lb=document.querySelector('.link-box');
-      if(lb)lb.style.display='none';
-    })
-    .catch(function(e){
-      document.getElementById('loading-section').style.display='none';
-      document.getElementById('form-section').style.display='block';
-      alert('載入失敗，請重試');
-    });
-}
-
-var SESSION_KEY='bazi_authed';
-var PWD_KEY='bazi_pwd';
-var adminTimer=null;
-
-function getPwd(){return '0420';}
-
-function pwdNext(el,nextId){
-  if(el.value.length===1){var n=document.getElementById(nextId);if(n)n.focus();}
-}
-function pwdKey(e,el,prevId,nextId){
-  if(e.key==='Backspace'&&el.value===''&&prevId)document.getElementById(prevId).focus();
-  if(e.key==='Enter')pwdSubmit();
-  if(e.key==='ArrowLeft'&&prevId)document.getElementById(prevId).focus();
-  if(e.key==='ArrowRight'&&nextId)document.getElementById(nextId).focus();
-}
-function pwdSubmit(){
-  var code=['pwd1','pwd2','pwd3','pwd4'].map(function(id){return document.getElementById(id).value;}).join('');
-  if(code.length<4)return;
-  var stored=getPwd();
-  var errEl=document.getElementById('pwd-error');
-  if(code===stored){
-    sessionStorage.setItem(SESSION_KEY,'1');
-    document.getElementById('pwd-section').style.display='none';
-    document.getElementById('form-section').style.display='block';
-    errEl.textContent='';
-  } else {
-    errEl.textContent='密碼錯誤，請重試';
-    ['pwd1','pwd2','pwd3','pwd4'].forEach(function(id){document.getElementById(id).value='';});
-    document.getElementById('pwd1').focus();
+  setLoading('載入命盤報告……');
+  try{
+    var res=await fetch('/api/report?id='+encodeURIComponent(id)),d=await res.json();
+    if(d.error==='expired'){message('⌛','連結已過期','此命盤連結的有效期已到，<br>請聯絡我們重新取得。');return;}
+    if(d.error==='not_found'){message('🔍','找不到報告','此連結的命盤報告不存在或已被刪除。');return;}
+    if(d.error||!res.ok)throw new Error(d.error);
+    MODULES.forEach(function(k){modState[k]=!!(d.mods&&d.mods[k]);});
+    DATA=makeData(d);
+    DATA.baseYear=d.baseYear;
+    DATA.liunianData=getLiunian(d.baseYear);
+    DATA.base=d.r.base;
+    MODULES.forEach(function(k){DATA[k+'Text']=d.r[k];});
+    renderResult();
+    document.getElementById('owner-controls').style.display='none';
+    document.querySelector('.link-box').style.display='none';
+  }catch(e){
+    console.error(e);
+    message('⚠️','載入失敗','請稍後重新整理頁面。');
   }
 }
 
-function adminHold(){
-  adminTimer=setTimeout(function(){
-    document.getElementById('pwd-section').style.display='none';
-    document.getElementById('admin-section-pwd').style.display='block';
-    var cur=getPwd();
-    document.getElementById('cur-pwd-display').value=cur?cur.split('').join(' · '):'（未設定）';
-    document.getElementById('admin-msg').textContent='';
-    ['new-pwd1','new-pwd2','new-pwd3','new-pwd4'].forEach(function(id){document.getElementById(id).value='';});
-    document.getElementById('new-pwd1').focus();
-  },3000);
+function showForm(){
+  document.getElementById('pwd-section').style.display='none';
+  document.getElementById('form-section').style.display='block';
 }
-function adminRelease(){if(adminTimer){clearTimeout(adminTimer);adminTimer=null;}}
-
-function newPwdNext(el,nextId){
-  if(el.value.length===1){var n=document.getElementById(nextId);if(n)n.focus();}
-}
-function newPwdKey(e,el,prevId,nextId){
-  if(e.key==='Backspace'&&el.value===''&&prevId)document.getElementById(prevId).focus();
-  if(e.key==='Enter')savePwd();
-  if(e.key==='ArrowLeft'&&prevId)document.getElementById(prevId).focus();
-  if(e.key==='ArrowRight'&&nextId)document.getElementById(nextId).focus();
-}
-
-function savePwd(){
-  var code=['new-pwd1','new-pwd2','new-pwd3','new-pwd4'].map(function(id){return document.getElementById(id).value;}).join('');
-  if(code.length<4){document.getElementById('admin-msg').style.color='#b83232';document.getElementById('admin-msg').textContent='請輸入完整 4 位數字';return;}
-  if(!/^[0-9]{4}$/.test(code)){document.getElementById('admin-msg').style.color='#b83232';document.getElementById('admin-msg').textContent='只能輸入數字 0-9';return;}
-  localStorage.setItem(PWD_KEY,code);
-  document.getElementById('cur-pwd-display').value=code.split('').join(' · ');
-  document.getElementById('admin-msg').style.color='#3B6D11';
-  document.getElementById('admin-msg').textContent='密碼已儲存：'+code.split('').join(' · ');
-}
-function clearPwd(){
-  if(!confirm('確定要清除密碼嗎？清除後任何人都可以使用此服務。'))return;
-  localStorage.removeItem(PWD_KEY);
-  document.getElementById('cur-pwd-display').value='（未設定）';
-  document.getElementById('admin-msg').style.color='#b83232';
-  document.getElementById('admin-msg').textContent='密碼已清除';
-}
-function backToPwd(){
-  document.getElementById('admin-section-pwd').style.display='none';
+function logout(msg){
+  PW='';
+  try{sessionStorage.removeItem('bazi_pw');}catch(e){}
+  ['form-section','admin-section','result-section','loading-section'].forEach(function(id){document.getElementById(id).style.display='none';});
   document.getElementById('pwd-section').style.display='block';
-  ['pwd1','pwd2','pwd3','pwd4'].forEach(function(id){document.getElementById(id).value='';});
-  document.getElementById('pwd-error').textContent='';
-  document.getElementById('pwd1').focus();
+  document.getElementById('pwd-error').textContent=msg||'';
+}
+async function pwdSubmit(){
+  var input=document.getElementById('pwd'),err=document.getElementById('pwd-error');
+  if(!input.value)return;
+  PW=input.value;err.textContent='';
+  try{
+    await api('/api/chat',{check:true});
+    try{sessionStorage.setItem('bazi_pw',PW);}catch(e){}
+    input.value='';showForm();
+  }catch(e){
+    PW='';err.textContent=e.status===401?'密碼錯誤':e.message;
+  }
 }
 
 window.addEventListener('load',function(){
-  var path=window.location.pathname;
-  var match=path.match(/^\/r\/([A-Za-z0-9]{4,10})$/);
+  var match=window.location.pathname.match(/^\/r\/([A-Za-z0-9]{10})$/);
   if(match){loadReportById(match[1]);return;}
-  if(sessionStorage.getItem(SESSION_KEY)==='1'){
-    document.getElementById('pwd-section').style.display='none';
-    document.getElementById('form-section').style.display='block';
-  } else {
-    document.getElementById('pwd1').focus();
-  }
+  if(PW)showForm();else document.getElementById('pwd').focus();
 });
-
-function showExpired(days){
-  document.querySelector('.container').innerHTML=
-    '<div style="text-align:center;padding:4rem 1.5rem;max-width:420px;margin:0 auto;">'
-    +'<div style="font-size:36px;margin-bottom:1rem;">⌛</div>'
-    +'<h2 style="font-size:20px;font-weight:500;color:var(--ink);margin-bottom:.75rem;letter-spacing:.1em;">連結已過期</h2>'
-    +'<p style="font-size:14px;color:var(--ink3);line-height:1.7;margin-bottom:1.5rem;">此命盤連結的有效期（'+days+'天）已到期，<br>請聯絡命理師重新取得新的報告連結。</p>'
-    +'<button onclick="window.location.href=window.location.pathname" style="padding:10px 24px;background:var(--ink);color:var(--gold);border:none;border-radius:var(--r);font-family:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;">返回首頁</button>'
-    +'</div>';
-}
 </script>
 </body>
 </html>

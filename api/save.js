@@ -1,42 +1,34 @@
+import crypto from 'node:crypto';
+
+function authorized(req) {
+  const expected = process.env.ADMIN_PASSWORD || '';
+  let given = '';
+  try { given = decodeURIComponent(req.headers['x-admin-password'] || ''); } catch (e) {}
+  const h = (s) => crypto.createHash('sha256').update(s).digest();
+  return expected.length >= 8 && crypto.timingSafeEqual(h(given), h(expected));
+}
+
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  if (req.method === 'OPTIONS') return res.status(200).end();
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  if (req.method !== 'POST') return res.status(405).json({ error: 'method_not_allowed' });
+  if (!authorized(req)) return res.status(401).json({ error: 'unauthorized' });
 
-  const kvUrl = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  if (!kvUrl || !token) return res.status(500).json({ error: 'KV not configured' });
+  const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
+  const days = [0, 3, 7, 30].includes(body.expireDays) ? body.expireDays : 3;
+  if (!body.payload) return res.status(400).json({ error: 'no_payload' });
+  const record = { ...body.payload, v: 2, expireDays: days, expireAt: days ? Date.now() + days * 86400000 : 0 };
+  const value = JSON.stringify(record);
+  if (value.length > 100000) return res.status(413).json({ error: 'too_large' });
 
-  try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
-    const { payload, expireDays } = body;
-
-    const chars = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
-    let id = '';
-    for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
-
-    const ttl = expireDays > 0 ? expireDays * 86400 : 60 * 86400;
-    const value = JSON.stringify(payload);
-    const key = 'report:' + id;
-
-    // Upstash REST API 正確格式：SET key value EX ttl
-    const kvRes = await fetch(`${kvUrl}/set/${encodeURIComponent(key)}/${encodeURIComponent(value)}/ex/${ttl}`, {
-      method: 'GET',
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    const kvData = await kvRes.json();
-    console.log('KV set response:', JSON.stringify(kvData));
-
-    if (!kvRes.ok || kvData.error) {
-      throw new Error('KV set failed: ' + (kvData.error || kvRes.status));
-    }
-
-    return res.status(200).json({ id });
-  } catch (error) {
-    console.error('save error:', error.message);
-    return res.status(500).json({ error: error.message });
-  }
+  const id = crypto.randomBytes(8).toString('base64url').replace(/[-_]/g, 'x').slice(0, 10);
+  const cmd = ['SET', 'bazi:v2:' + id, value];
+  // 過期後多留 30 天，才能顯示「已過期」而不是「找不到」
+  if (days) cmd.push('EX', (days + 30) * 86400);
+  const r = await fetch(process.env.KV_REST_API_URL, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + process.env.KV_REST_API_TOKEN },
+    body: JSON.stringify(cmd),
+  });
+  const data = await r.json();
+  if (!r.ok || data.result !== 'OK') return res.status(502).json({ error: 'save_failed' });
+  return res.status(200).json({ id });
 }
